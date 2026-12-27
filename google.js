@@ -42,7 +42,7 @@ bMasuk.onclick=()=>{info='';if(!siapkanKlien()){info='Google belum termuat. Peri
 let yakin=false;
 bKeluar.onclick=()=>{
   if(Object.keys(st.kotor).length&&!yakin){yakin=true;info='Ada catatan yang belum terkirim dan akan hilang. Tekan Keluar sekali lagi jika yakin.';return status()}
-  localStorage.removeItem('br:'+akun.id);localStorage.removeItem('br:akun');token='';location.reload()};
+  localStorage.removeItem('br:'+akun.id);localStorage.removeItem('br:akun');localStorage.removeItem(KUNCI);token='';location.reload()};
 let masukSelesai;const sudahMasuk=new Promise(y=>masukSelesai=y);
 
 // ---- panggilan Google ----
@@ -153,10 +153,39 @@ async function ambil(IM){await siapkan(IM);const id=await sheet(),J=Object.entri
 async function cetak(nama,html){
   document.getElementById('cetak')?.remove();const d=new DOMParser().parseFromString(html,'text/html'),w=document.createElement('div');w.id='cetak';
   const css=[...d.querySelectorAll('style')].map(x=>x.textContent).join('').replace('body{',':host{');
+  // Aturan ukuran kertas hanya berlaku di tingkat halaman, jadi dipindah dari lapisan dokumen (misalnya lembar mendatar).
+  let atur=document.getElementById('aturkertas');if(!atur){atur=document.createElement('style');atur.id='aturkertas';document.head.append(atur)}atur.textContent=(css.match(/@page[^}]*}/g)||[]).join('');
   const s=w.attachShadow({mode:'open'});s.innerHTML='<style>'+css+'</style>'+d.body.innerHTML;document.body.append(w);
   await Promise.all([...s.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
   const judul=document.title;document.title=nama;addEventListener('afterprint',()=>{document.title=judul},{once:true});window.print()}
-const BR=window.BR={foto,siapkan,ambil,cetak,keDocs:async(nama,html)=>{
+// Laporan Excel: satu berkas per periode. Membuat lagi periode yang sama mengganti isi berkas itu, tidak menambah salinan.
+async function simpanExcel(nama,isi,kunci,map){
+  const XL='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',b=new Blob([isi],{type:XL}),induk=await berkas(map.replace(/\W/g,''),map,FOLDER,await folder());
+  const q=encodeURIComponent(`appProperties has { key='br' and value='${kunci}' } and trashed=false`),ada=(await api(`${DRIVE}?q=${q}&fields=files(id)&orderBy=createdTime`)).files[0]?.id;
+  const f=ada?await api(`${UNGGAH}/${ada}?uploadType=media&fields=id,webViewLink`,{method:'PATCH',body:b}):await unggah({name:nama,mimeType:XL,parents:[induk],appProperties:{br:kunci}},b);
+  return f.webViewLink||''}
+
+// ---- AI pembaca denah: Gemini dengan kunci milik pengguna ----
+// Kunci hanya ada di perangkat ini, tidak ikut ke Drive atau Spreadsheet, dan dihapus saat Keluar.
+const GEM='https://generativelanguage.googleapis.com/v1beta/models',KUNCI='br:gemini';
+const galat=(code,pesan)=>Object.assign(Error(pesan||code),{code});
+async function gemini(url,kunci,o={}){
+  let r;try{r=await fetch(url,{...o,headers:{'x-goog-api-key':kunci,...(o.body?{'Content-Type':'application/json'}:{})}})}catch(e){if(e.name=='AbortError')throw galat('cancelled');throw galat('network','Tidak ada internet.')}
+  const j=await r.json().catch(()=>({}));if(r.ok)return j;
+  const tolak=r.status==401||r.status==403||(j.error?.details||[]).some(d=>d.reason=='API_KEY_INVALID');
+  throw galat(tolak?'kunci':r.status==429?'rate_limited':'server',tolak?'Kunci ditolak Google. Salin ulang dari Google AI Studio.':r.status==429?'Jatah AI sedang habis. Coba lagi nanti.':`Gemini gagal menjawab (${r.status}).`)}
+const ai={tanya:false,model:()=>baca(KUNCI,{}).m||'',sudah:()=>!!baca(KUNCI,{}).setuju,
+  setuju(){ai.tanya=false;localStorage.setItem(KUNCI,JSON.stringify({...baca(KUNCI,{}),setuju:1}))},
+  hapus(){ai.tanya=false;localStorage.removeItem(KUNCI)},
+  // Kunci diperiksa dengan meminta daftar model, sekaligus memilih model Flash stabil yang terbaru.
+  async simpan(k){const j=await gemini(GEM+'?pageSize=1000',k),v=(j.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes('generateContent')).map(m=>/^models\/(gemini-(\d+(?:\.\d+)?)-flash)$/.exec(m.name)).filter(Boolean).sort((a,b)=>b[2].split('.')[0]-a[2].split('.')[0]||(b[2].split('.')[1]||0)-(a[2].split('.')[1]||0));
+    localStorage.setItem(KUNCI,JSON.stringify({k,m:v[0]?.[1]||'gemini-flash-latest'}))},
+  pakai(){if(!baca(KUNCI,{}).k)return null;return{limits:async()=>({images:{maxCount:6}}),json:async(p,{images=[],signal}={})=>{const{k,m}=baca(KUNCI,{});if(!k)throw galat('kunci');
+    const G=await Promise.all(images.map(async b=>{const u=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return{inlineData:{mimeType:b.type||'image/jpeg',data:btoa(s)}}}));
+    const j=await gemini(`${GEM}/${m}:generateContent`,k,{method:'POST',signal,body:JSON.stringify({contents:[{role:'user',parts:[...G,{text:p}]}],generationConfig:{responseMimeType:'application/json'}})});
+    const t=(j.candidates?.[0]?.content?.parts||[]).filter(x=>!x.thought).map(x=>x.text||'').join('');
+    try{return JSON.parse(t.replace(/^\s*```(?:json)?|```\s*$/g,''))}catch{throw galat('invalid_json')}}}}};
+const BR=window.BR={foto,siapkan,ambil,cetak,simpanExcel,ai,keDocs:async(nama,html)=>{
   const f=await unggah({name:nama,mimeType:'application/vnd.google-apps.document',parents:[await folder()]},html,'text/html');
   tautan=/^https:\/\/docs\.google\.com\//.test(f.webViewLink)?f.webViewLink:'';status();
   const m=document.getElementById('msg');m.innerHTML='<p>Google Docs sudah dibuat di folder Bedah Rumah. </p>';
