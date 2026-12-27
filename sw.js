@@ -1,5 +1,5 @@
 // Menyimpan kerangka aplikasi supaya tetap terbuka tanpa sinyal. Data dan panggilan Google tidak disimpan di sini.
-const NAMA='bedah-rumah-5',ISI=['./','index.html','google.js','config.js','manifest.webmanifest','ikon-192.png','ikon-512.png'];
+const NAMA='bedah-rumah-6',ISI=['./','index.html','google.js','config.js','manifest.webmanifest','ikon-192.png','ikon-512.png'];
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(NAMA).then(c=>c.addAll(ISI)))});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=NAMA).map(x=>caches.delete(x)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!='GET'||u.origin!=location.origin)return;

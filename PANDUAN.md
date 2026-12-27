@@ -41,3 +41,5 @@ Aplikasi dipasang dari alamat tetap, bukan dari berkas HTML. Setelah terpasang, 
 8. Jangan mengubah lembar "Data" dan "Rekap", karena keduanya diisi oleh aplikasi.
 9. Laporan mingguan untuk korkab ada di halaman Laporan TPM. Unduh Excel-nya, buka WhatsApp korkab dari tombol di sana, lalu lampirkan berkasnya.
 10. AI pembaca denah bersifat pilihan. Buat kunci di https://aistudio.google.com/apikey dengan akun Google sendiri, lalu tempel di bagian Rentek. Kunci hanya tersimpan di perangkat itu, jadi jangan dibagikan. Tanpa kunci, ukuran rumah diisi sendiri.
+11. Bagian LPD menampilkan dokumen menurut urutan unggah di GoPKP. Foto bukti transfer, nota, kuitansi upah, dan buku tabungan diunggah di bagian Pencairan. Volume bahan terpasang untuk lembar progres 100% diisi di bagian Progres.
+12. Daftar rekening dan informasi lainnya untuk GoPKP ada di halaman Desa, bagian Rekening GoPKP. Berkasnya memuat NIK, nomor rekening, dan nama ibu kandung, jadi bagikan hanya kepada yang berwenang.
