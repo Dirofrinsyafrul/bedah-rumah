@@ -153,6 +153,8 @@ async function ambil(IM){await siapkan(IM);const id=await sheet(),J=Object.entri
 async function cetak(nama,html){
   document.getElementById('cetak')?.remove();const d=new DOMParser().parseFromString(html,'text/html'),w=document.createElement('div');w.id='cetak';
   const css=[...d.querySelectorAll('style')].map(x=>x.textContent).join('').replace('body{',':host{');
+  // Aturan ukuran kertas hanya berlaku di tingkat halaman, jadi dipindah dari lapisan dokumen (misalnya lembar mendatar).
+  let atur=document.getElementById('aturkertas');if(!atur){atur=document.createElement('style');atur.id='aturkertas';document.head.append(atur)}atur.textContent=(css.match(/@page[^}]*}/g)||[]).join('');
   const s=w.attachShadow({mode:'open'});s.innerHTML='<style>'+css+'</style>'+d.body.innerHTML;document.body.append(w);
   await Promise.all([...s.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
   const judul=document.title;document.title=nama;addEventListener('afterprint',()=>{document.title=judul},{once:true});window.print()}

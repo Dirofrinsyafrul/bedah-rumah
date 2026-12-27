@@ -33,6 +33,9 @@ Aplikasi dipasang dari alamat tetap, bukan dari berkas HTML. Setelah terpasang, 
 ### Memakai
 1. Tekan "Masuk dengan Google" dan setujui izin Drive.
 2. Tekan "Impor data", lalu "Unduh templat". Isi di Excel atau Google Spreadsheet, simpan sebagai .xlsx, lalu tekan "Unggah hasil isian".
-3. Untuk dokumen, tekan "Cetak atau simpan PDF", atau "Simpan ke Google Docs".
-4. Sambungan Google berlaku sekitar 1 jam. Tekan "Sambungkan" jika diminta. Isian tetap tersimpan di perangkat selama belum tersambung, tetapi foto dan Google Docs memerlukan internet.
-5. Jangan mengubah lembar "Data" dan "Rekap", karena keduanya diisi oleh aplikasi.
+3. Isi nama kelompok dan desa di data penerima, lalu tekan "Buat kelompok" di halaman daftar. PTT dan pengajuan pencairan diisi sekali untuk satu kelompok.
+4. Urutannya: RAB Awal tiap penerima, PTT kelompok (toko bangunan dan kayu), pilih pemenang, lalu tekan "Pakai harga pemenang di RAB Final".
+5. Berkas pemesanan, kuitansi, dan penerimaan bahan ada di Pencairan tiap penerima. Pilih tahap dan pemasoknya dulu.
+6. Untuk dokumen, tekan "Cetak atau simpan PDF", atau "Simpan ke Google Docs".
+7. Sambungan Google berlaku sekitar 1 jam. Tekan "Sambungkan" jika diminta. Isian tetap tersimpan di perangkat selama belum tersambung, tetapi foto dan Google Docs memerlukan internet.
+8. Jangan mengubah lembar "Data" dan "Rekap", karena keduanya diisi oleh aplikasi.
