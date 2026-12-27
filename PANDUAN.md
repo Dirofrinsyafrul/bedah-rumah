@@ -32,10 +32,12 @@ Aplikasi dipasang dari alamat tetap, bukan dari berkas HTML. Setelah terpasang, 
 
 ### Memakai
 1. Tekan "Masuk dengan Google" dan setujui izin Drive.
-2. Tekan "Impor data", lalu "Unduh templat". Isi di Excel atau Google Spreadsheet, simpan sebagai .xlsx, lalu tekan "Unggah hasil isian".
-3. Isi nama kelompok dan desa di data penerima, lalu tekan "Buat kelompok" di halaman daftar. PTT dan pengajuan pencairan diisi sekali untuk satu kelompok.
+2. Impor dipisah menurut jenis data, masing-masing dengan templat satu lembar: penerima di halaman Rumah, desa di halaman Desa, kelompok di halaman Kelompok, penyedia dan harga bahan di PTT. Unduh templatnya, isi, simpan sebagai .xlsx, lalu tekan "Unggah hasil isian".
+3. Isi nama kelompok dan desa di data penerima, lalu tekan "Buat kelompok" di halaman Rumah. PTT dan pengajuan pencairan diisi sekali untuk satu kelompok.
 4. Urutannya: RAB Awal tiap penerima, PTT kelompok (toko bangunan dan kayu), pilih pemenang, lalu tekan "Pakai harga pemenang di RAB Final".
 5. Berkas pemesanan, kuitansi, dan penerimaan bahan ada di Pencairan tiap penerima. Pilih tahap dan pemasoknya dulu.
 6. Untuk dokumen, tekan "Cetak atau simpan PDF", atau "Simpan ke Google Docs".
 7. Sambungan Google berlaku sekitar 1 jam. Tekan "Sambungkan" jika diminta. Isian tetap tersimpan di perangkat selama belum tersambung, tetapi foto dan Google Docs memerlukan internet.
 8. Jangan mengubah lembar "Data" dan "Rekap", karena keduanya diisi oleh aplikasi.
+9. Laporan mingguan untuk korkab ada di halaman Laporan TPM. Unduh Excel-nya, buka WhatsApp korkab dari tombol di sana, lalu lampirkan berkasnya.
+10. AI pembaca denah bersifat pilihan. Buat kunci di https://aistudio.google.com/apikey dengan akun Google sendiri, lalu tempel di bagian Rentek. Kunci hanya tersimpan di perangkat itu, jadi jangan dibagikan. Tanpa kunci, ukuran rumah diisi sendiri.
